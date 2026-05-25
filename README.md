@@ -18,7 +18,7 @@
 ![Flask](https://img.shields.io/badge/Backend-Flask-black.svg)
 ![Plotly](https://img.shields.io/badge/Visualization-Plotly-3F4F75.svg)
 ![LLM](https://img.shields.io/badge/LLM-OpenAI%20Compatible-green.svg)
-![Charts](https://img.shields.io/badge/Charts-43_Types-orange.svg)
+![Charts](https://img.shields.io/badge/Charts-40%2B_Types-orange.svg)
 ![License](https://img.shields.io/badge/License-Apache%202.0-yellow.svg)
 
 ## 这个项目展示什么能力
@@ -107,7 +107,7 @@ flowchart LR
 
 ### 3. 智能图表推荐
 
-系统内置 43 类图表能力，覆盖对比、趋势、分布、地理、关系、占比等分析场景。Agent 会根据查询结果自动选择更合适的可视化方式。
+系统内置 40+ 类图表能力，覆盖对比、趋势、分布、地理、关系、占比等分析场景。Agent 会根据查询结果自动选择更合适的可视化方式。
 
 ![Auto Generated](Images/Auto_generated_image.png)
 

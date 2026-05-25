@@ -102,3 +102,7 @@ MCP 扩展能力由 Agent 层的 MCP 管理器接入，核心入口在 `agent/mc
 - 新输出形态：在 `Function/Output/` 中增加模板化报告、更多 PPT 风格或轻量 BI 页面。
 
 这套边界让项目既能在 GitHub 上清楚表达工程理解，也能为后续迭代留下足够空间。
+
+---
+
+[返回 README](../README.md)

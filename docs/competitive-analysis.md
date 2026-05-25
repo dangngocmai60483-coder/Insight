@@ -2,7 +2,7 @@
 
 ## 分析目的
 
-这份竞品分析服务于 InsightPilot 的 GitHub 作品集包装，目标不是证明一个个人原型已经超过成熟 BI 产品，而是说明我如何理解 AI 数据分析产品的市场位置、能力边界和落地取舍。
+这份竞品分析服务于 InsightPilot 的项目定位说明，目标不是证明一个个人原型已经超过成熟 BI 产品，而是说明我如何理解 AI 数据分析产品的市场位置、能力边界和落地取舍。
 
 InsightPilot 的定位是“个人项目 + 真实产品原型 + 能力展示”：用一个可运行的 AI Data Agent，把数据接入、Schema 理解、自然语言分析、SQL / 工具调用、图表生成、洞察总结和导出交付串成轻量闭环。
 
@@ -90,3 +90,7 @@ InsightPilot 不正面竞争企业级 BI，也不把自己包装成完整的 Pow
 - [Databricks Genie](https://docs.databricks.com/aws/en/genie-ui/genie)
 - [Rows AI](https://rows.com/ai)
 - [ThoughtSpot](https://www.thoughtspot.com/)
+
+---
+
+[返回 README](../README.md)

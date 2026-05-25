@@ -10,7 +10,7 @@
 ![Flask](https://img.shields.io/badge/Backend-Flask-black.svg)
 ![Plotly](https://img.shields.io/badge/Visualization-Plotly-3F4F75.svg)
 ![LLM](https://img.shields.io/badge/LLM-OpenAI%20Compatible-green.svg)
-![Charts](https://img.shields.io/badge/Charts-43_Types-orange.svg)
+![Charts](https://img.shields.io/badge/Charts-40%2B_Types-orange.svg)
 ![License](https://img.shields.io/badge/License-Apache%202.0-yellow.svg)
 
 > An AI data insight agent prototype for business teams. Users can upload Excel / CSV files or connect databases, ask questions in natural language, and let the system handle schema detection, SQL generation, chart recommendation, insight summarization, and report export.
