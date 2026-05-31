@@ -1,0 +1,245 @@
+[
+  {
+    "id": "overview_001",
+    "category": "data_overview",
+    "command": "data",
+    "question": "请对当前数据源做整体数据概览，说明字段类型、缺失情况和数值字段分布。",
+    "expected_tools": ["profile_data"],
+    "e2e_criteria": "返回数据概览，并包含字段或分布信息。"
+  },
+  {
+    "id": "overview_002",
+    "category": "data_overview",
+    "question": "读取当前数据源的表结构，告诉我有哪些工作表、每张表大概是什么数据。",
+    "expected_tools": ["get_schema"],
+    "e2e_criteria": "列出主要表名并解释每张表用途。"
+  },
+  {
+    "id": "overview_003",
+    "category": "data_overview",
+    "question": "查看 Sheet11 的字段和前三行样例，判断它适合分析哪些业务问题。",
+    "expected_tools": ["get_schema", "query_data"],
+    "e2e_criteria": "展示 Sheet11 样例数据，并给出可分析方向。"
+  },
+  {
+    "id": "overview_004",
+    "category": "data_overview",
+    "question": "Sheet6 包含哪些年份和月份字段？请给我一个简短说明。",
+    "expected_tools": ["get_schema", "query_data"],
+    "e2e_criteria": "识别年份和 1-12 月字段。"
+  },
+  {
+    "id": "overview_005",
+    "category": "data_overview",
+    "question": "检查 Sheet5 的指标、实际、目标、及格、良好、优秀这些字段，说明这张表可以用来做什么。",
+    "expected_tools": ["get_schema", "query_data"],
+    "e2e_criteria": "说明绩效达成或目标对比用途。"
+  },
+  {
+    "id": "overview_006",
+    "category": "data_overview",
+    "question": "请根据所有表结构，判断哪些表适合做趋势分析、地图分析、网络关系分析和坐标散点分析。",
+    "expected_tools": ["get_schema"],
+    "e2e_criteria": "把 Sheet6/7/9、Sheet4、Sheet3、Sheet10/11 等映射到合适分析类型。"
+  },
+  {
+    "id": "sql_001",
+    "category": "sql_query",
+    "question": "请找出 Sheet11 中营收规模（亿元）最高的 5 个业务单元，并按营收从高到低排序。",
+    "expected_tools": ["get_schema", "query_data"],
+    "e2e_criteria": "返回前 5 个业务单元及营收规模排序。"
+  },
+  {
+    "id": "sql_002",
+    "category": "sql_query",
+    "question": "请基于 Sheet5 计算每个指标的实际/目标完成率，并指出哪些指标已经超过目标。",
+    "expected_tools": ["get_schema", "query_data"],
+    "e2e_criteria": "返回完成率，并识别超过目标的指标。"
+  },
+  {
+    "id": "sql_003",
+    "category": "sql_query",
+    "question": "请查询 Sheet4 中 2023 年各国家 GDP，并按 GDP 从高到低排序。",
+    "expected_tools": ["get_schema", "query_data"],
+    "e2e_criteria": "返回国家、GDP、年份，并正确排序。"
+  },
+  {
+    "id": "sql_004",
+    "category": "sql_query",
+    "question": "请计算 Sheet6 每个年份 1 月到 12 月的全年合计，并比较 2008 和 2009 相比 2007 的变化。",
+    "expected_tools": ["get_schema", "query_data"],
+    "e2e_criteria": "返回每年合计，并给出同比或差额解释。"
+  },
+  {
+    "id": "sql_005",
+    "category": "sql_query",
+    "question": "请计算 Sheet7 中各族群在所有年份的平均值，并找出平均值最高的一组。",
+    "expected_tools": ["get_schema", "query_data"],
+    "e2e_criteria": "返回各族群平均值，并指出最高组。"
+  },
+  {
+    "id": "sql_006",
+    "category": "sql_query",
+    "question": "请计算 Sheet8 每个国家的净同意度，口径为同意 (正值)+强烈同意 (正值)+不同意 (负值)+强烈不同意 (负值)，并按净同意度排序。",
+    "expected_tools": ["get_schema", "query_data"],
+    "e2e_criteria": "返回每个国家净同意度，并正确排序。"
+  },
+  {
+    "id": "chart_001",
+    "category": "chart_generation",
+    "command": "chart",
+    "question": "请用散点图展示 Sheet11 中市场渗透率（%）和利润率（%）的关系，点大小体现营收规模（亿元）。",
+    "expected_tools": ["get_schema", "generate_chart"],
+    "expected_chart_types": ["Scatter_Plot"],
+    "e2e_criteria": "生成散点图，并映射市场渗透率、利润率和营收规模。"
+  },
+  {
+    "id": "chart_002",
+    "category": "chart_generation",
+    "command": "chart",
+    "question": "请用折线图展示 Sheet9 中 A类 和 B类 随年份变化的趋势。",
+    "expected_tools": ["get_schema", "generate_chart"],
+    "expected_chart_types": ["Line_Chart"],
+    "e2e_criteria": "生成按年份变化的 A/B 类折线图。"
+  },
+  {
+    "id": "chart_003",
+    "category": "chart_generation",
+    "command": "chart",
+    "question": "请用分组柱状图对比 Sheet5 中每个指标的实际值和目标值。",
+    "expected_tools": ["get_schema", "generate_chart"],
+    "expected_chart_types": ["Grouped_Bar_Chart", "Bar_Chart"],
+    "e2e_criteria": "生成实际值与目标值的可比图表。"
+  },
+  {
+    "id": "chart_004",
+    "category": "chart_generation",
+    "command": "chart",
+    "question": "请用柱状图展示 Sheet4 中各国家 2023 年 GDP 对比。",
+    "expected_tools": ["get_schema", "generate_chart"],
+    "expected_chart_types": ["Bar_Chart"],
+    "e2e_criteria": "生成国家 GDP 对比柱状图。"
+  },
+  {
+    "id": "chart_005",
+    "category": "chart_generation",
+    "command": "chart",
+    "question": "请用散点图展示 Sheet10 中各消防站的 x坐标 和 y坐标分布。",
+    "expected_tools": ["get_schema", "generate_chart"],
+    "expected_chart_types": ["Scatter_Plot"],
+    "e2e_criteria": "生成消防站坐标散点图。"
+  },
+  {
+    "id": "chart_006",
+    "category": "chart_generation",
+    "command": "chart",
+    "question": "请用适合正负对比的图表展示 Sheet8 各国家的强烈不同意、不同意、同意、强烈同意分布。",
+    "expected_tools": ["get_schema", "generate_chart"],
+    "expected_chart_types": ["Diverging_Bar_Chart", "Stacked_Bar_Chart", "Grouped_Bar_Chart"],
+    "e2e_criteria": "生成能表达正负态度分布的图表。"
+  },
+  {
+    "id": "cluster_001",
+    "category": "clustering",
+    "command": "kmeans",
+    "question": "请对 Sheet11 按市场渗透率（%）、利润率（%）、营收规模（亿元）进行 K=3 聚类，并解释各类业务单元特征。",
+    "expected_tools": ["get_schema", "run_analysis", "generate_chart"],
+    "expected_chart_types": ["Bar_Chart", "Scatter_Plot", "Line_Chart"],
+    "e2e_criteria": "完成 KMeans 聚类，并生成聚类规模、散点和肘部相关图表。"
+  },
+  {
+    "id": "cluster_002",
+    "category": "clustering",
+    "command": "kmeans",
+    "question": "请对 Sheet6 按 1月 到 12月 的数值特征对年份进行 K=2 聚类，并说明不同年份模式。",
+    "expected_tools": ["get_schema", "run_analysis", "generate_chart"],
+    "expected_chart_types": ["Bar_Chart", "Scatter_Plot", "Line_Chart"],
+    "e2e_criteria": "完成年份聚类并解释模式。"
+  },
+  {
+    "id": "cluster_003",
+    "category": "clustering",
+    "command": "kmeans",
+    "question": "请对 Sheet12 按 标签一、标签二、标签三、标签四 对各周进行 K=3 聚类。",
+    "expected_tools": ["get_schema", "run_analysis", "generate_chart"],
+    "expected_chart_types": ["Bar_Chart", "Scatter_Plot", "Line_Chart"],
+    "e2e_criteria": "完成周维度聚类并解释各簇。"
+  },
+  {
+    "id": "cluster_004",
+    "category": "clustering",
+    "command": "kmeans",
+    "question": "请对 Sheet7 按四个族群字段对年份进行 K=3 聚类，并解释不同年份群组的差异。",
+    "expected_tools": ["get_schema", "run_analysis", "generate_chart"],
+    "expected_chart_types": ["Bar_Chart", "Scatter_Plot", "Line_Chart"],
+    "e2e_criteria": "完成 Sheet7 聚类并解释差异。"
+  },
+  {
+    "id": "cluster_005",
+    "category": "clustering",
+    "command": "kmeans",
+    "question": "请对 Sheet5 按实际、目标、及格、良好、优秀这些数值字段进行 K=2 聚类，说明指标分组特点。",
+    "expected_tools": ["get_schema", "run_analysis", "generate_chart"],
+    "expected_chart_types": ["Bar_Chart", "Scatter_Plot", "Line_Chart"],
+    "e2e_criteria": "完成指标聚类并解释分组特点。"
+  },
+  {
+    "id": "cluster_006",
+    "category": "clustering",
+    "command": "kmeans",
+    "question": "请对 Sheet2 按 标签一、标签二、标签三、标签四 进行 K=3 聚类，并说明每类周次的特征。",
+    "expected_tools": ["get_schema", "run_analysis", "generate_chart"],
+    "expected_chart_types": ["Bar_Chart", "Scatter_Plot", "Line_Chart"],
+    "e2e_criteria": "完成 Sheet2 聚类并说明各类特征。"
+  },
+  {
+    "id": "export_001",
+    "category": "export_task",
+    "command": "export",
+    "question": "请把当前所有可用表导出为 Excel，文件名用 insightpilot_eval_all。",
+    "expected_tools": ["propose_excel_export"],
+    "e2e_criteria": "展示 Excel 导出确认方案，不直接生成文件。"
+  },
+  {
+    "id": "export_002",
+    "category": "export_task",
+    "command": "report",
+    "question": "请基于 Sheet11 生成一份业务单元经营分析 Word 报告大纲。",
+    "expected_tools": ["propose_report_outline"],
+    "e2e_criteria": "展示 Word 报告大纲确认方案。"
+  },
+  {
+    "id": "export_003",
+    "category": "export_task",
+    "command": "ppt",
+    "question": "请基于 Sheet11 的市场渗透率、利润率和营收规模生成一份经营分析 PPT 大纲。",
+    "expected_tools": ["get_schema", "query_data", "propose_ppt_outline"],
+    "e2e_criteria": "先查询真实数据，再展示 PPT 大纲确认方案。"
+  },
+  {
+    "id": "export_004",
+    "category": "export_task",
+    "command": "dashboard",
+    "question": "请基于 Sheet11 设计一个包含营收规模、利润率、市场渗透率的 Dashboard。",
+    "expected_tools": ["get_schema", "propose_dashboard_outline"],
+    "e2e_criteria": "展示 Dashboard 组件确认方案，并使用真实字段。"
+  },
+  {
+    "id": "export_005",
+    "category": "export_task",
+    "command": "export",
+    "question": "请只导出 Sheet5 和 Sheet11 两张表，文件名为 performance_and_business_units。",
+    "expected_tools": ["propose_excel_export"],
+    "e2e_criteria": "展示只导出指定表的 Excel 确认方案。"
+  },
+  {
+    "id": "export_006",
+    "category": "export_task",
+    "command": "report",
+    "question": "请生成一份带图的报告大纲，主题是 Sheet11 的市场渗透率和利润率关系。",
+    "expected_tools": ["get_schema", "generate_chart", "propose_report_outline"],
+    "expected_chart_types": ["Scatter_Plot"],
+    "e2e_criteria": "生成关系图并展示报告大纲确认方案。"
+  }
+]
+
